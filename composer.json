@@ -13,6 +13,7 @@
         "drupal/addanother": "^1.4",
         "drupal/components": "^3.2",
         "drupal/image_style_quality": "^1.7",
+        "drupal/maxlength": "^3.2",
         "drupal/role_delegation": "^1.6",
         "drupal/scheduler": "^2.2",
         "drupal/simple_sitemap": "^4.2",

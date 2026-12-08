@@ -1,0 +1,9 @@
+uuid: 4e3b959b-b7ce-49bf-bbfe-04d6926f295b
+langcode: en
+status: true
+dependencies: {  }
+id: node__news
+label: 'Content: News'
+tags:
+  description: '[node:field_summary]'
+  og_description: '[node:field_summary]'

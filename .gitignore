@@ -32,3 +32,6 @@ themes/*/images/core/
 
 # OS
 .DS_Store
+
+# Playwright output
+.playwright-mcp/

@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.news.field_link
     - field.field.node.news.field_meta_tags
     - field.field.node.news.field_news_components_wide
+    - field.field.node.news.field_summary
     - node.type.news
   module:
     - entity_reference_revisions
@@ -91,4 +92,5 @@ content:
     region: content
 hidden:
   field_link: true
+  field_summary: true
   search_api_excerpt: true

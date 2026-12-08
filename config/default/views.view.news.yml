@@ -6,21 +6,9 @@ dependencies:
     - field.storage.node.body
     - field.storage.node.field_banner
     - field.storage.node.field_link
+    - field.storage.node.field_summary
     - node.type.news
     - taxonomy.vocabulary.category
-  content:
-    - 'taxonomy_term:category:05872808-4fd6-4b5f-a74c-d273a4e95f23'
-    - 'taxonomy_term:category:4ff8ea25-f806-4501-80e4-ae582610f8fa'
-    - 'taxonomy_term:category:58f81a52-bc08-4471-a137-5b14b0488497'
-    - 'taxonomy_term:category:62c8392c-93c7-4130-8f76-603fe16ec663'
-    - 'taxonomy_term:category:6fb3ec4f-4777-4f3d-bc54-1edbe129009a'
-    - 'taxonomy_term:category:90446261-4069-46fa-a642-132bf5308fe3'
-    - 'taxonomy_term:category:99489ee9-e4cf-474f-a327-edd01c3c0b1d'
-    - 'taxonomy_term:category:b024ae46-e184-4859-b0e0-c0bc3ded7d64'
-    - 'taxonomy_term:category:b0c9acbe-9ec5-4b57-a970-8be14e586adf'
-    - 'taxonomy_term:category:b9170f8b-4eee-4468-af49-fdf3c7dab533'
-    - 'taxonomy_term:category:d395b45c-8d36-477f-9dba-a5d1e3a18b47'
-    - 'taxonomy_term:category:f5fa21c9-7d18-4bf2-b999-4cd4fb4453d8'
   module:
     - link
     - node
@@ -291,10 +279,10 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        body:
-          id: body
-          table: node__body
-          field: body
+        field_summary:
+          id: field_summary
+          table: node__field_summary
+          field: field_summary
           relationship: none
           group_type: group
           admin_label: ''
@@ -318,14 +306,14 @@ display:
             suffix: ''
             target: ''
             nl2br: false
-            max_length: 240
+            max_length: 0
             word_boundary: true
             ellipsis: true
             more_link: false
             more_link_text: ''
             more_link_path: ''
-            strip_tags: true
-            trim: true
+            strip_tags: false
+            trim: false
             preserve_tags: ''
             html: true
           element_type: ''
@@ -341,9 +329,8 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: value
-          type: text_summary_or_trimmed
-          settings:
-            trim_length: 600
+          type: basic_string
+          settings: {  }
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -366,7 +353,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "{% if field_link %}\r\n<h3><a href=\"{{ field_link }}\">{{ title }}</a></h3>\r\n{% else %}\r\n<h3><a href=\"{{ view_node }}\">{{ title }}</a></h3>\r\n{% endif %}\r\n<div class=\"views-field-body\">{{ body }}</div>"
+            text: "{% if field_link %}\r\n<h3><a href=\"{{ field_link }}\">{{ title }}</a></h3>\r\n{% else %}\r\n<h3><a href=\"{{ view_node }}\">{{ title }}</a></h3>\r\n{% endif %}\r\n<div class=\"views-field-field-summary\">{{ field_summary }}</div>"
             make_link: false
             path: ''
             absolute: false
@@ -537,9 +524,9 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags:
-        - 'config:field.storage.node.body'
         - 'config:field.storage.node.field_banner'
         - 'config:field.storage.node.field_link'
+        - 'config:field.storage.node.field_summary'
   all_news:
     id: all_news
     display_title: 'All News'
@@ -934,6 +921,68 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
+        field_summary:
+          id: field_summary
+          table: node__field_summary
+          field: field_summary
+          relationship: none
+          group_type: group
+          admin_label: ''
+          plugin_id: field
+          label: ''
+          exclude: true
+          alter:
+            alter_text: false
+            text: ''
+            make_link: false
+            path: ''
+            absolute: false
+            external: false
+            replace_spaces: false
+            path_case: none
+            trim_whitespace: false
+            alt: ''
+            rel: ''
+            link_class: ''
+            prefix: ''
+            suffix: ''
+            target: ''
+            nl2br: false
+            max_length: 0
+            word_boundary: true
+            ellipsis: true
+            more_link: false
+            more_link_text: ''
+            more_link_path: ''
+            strip_tags: false
+            trim: false
+            preserve_tags: ''
+            html: true
+          element_type: ''
+          element_class: ''
+          element_label_type: ''
+          element_label_class: ''
+          element_label_colon: false
+          element_wrapper_type: ''
+          element_wrapper_class: ''
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: basic_string
+          settings: {  }
+          group_column: value
+          group_columns: {  }
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         nothing:
           id: nothing
           table: views
@@ -946,7 +995,7 @@ display:
           exclude: false
           alter:
             alter_text: true
-            text: "{% if field_link %}\r\n<h2><a href=\"{{ field_link }}\">{{ title }}</a></h2>\r\n{% else %}\r\n<h2><a href=\"{{ view_node }}\">{{ title }}</a></h2>\r\n{% endif %}\r\n<div class=\"date\">{{created}}</div>\r\n{% if body %}\r\n  <div class=\"views-field-body\">{{ body }}</div>\r\n{% endif %}"
+            text: "{% if field_link %}\r\n<h2><a href=\"{{ field_link }}\">{{ title }}</a></h2>\r\n{% else %}\r\n<h2><a href=\"{{ view_node }}\">{{ title }}</a></h2>\r\n{% endif %}\r\n<div class=\"date\">{{created}}</div>\r\n{% if field_summary %}\r\n  <div class=\"views-field-field-summary\">{{ field_summary }}</div>\r\n{% endif %}"
             make_link: false
             path: ''
             absolute: false
@@ -1114,6 +1163,7 @@ display:
           fields:
             title: title
             body: body
+            field_summary: field_summary
         field_categories_target_id_1:
           id: field_categories_target_id_1
           table: node__field_categories
@@ -1199,6 +1249,7 @@ display:
         - 'config:field.storage.node.body'
         - 'config:field.storage.node.field_banner'
         - 'config:field.storage.node.field_link'
+        - 'config:field.storage.node.field_summary'
   homepage_news:
     id: homepage_news
     display_title: 'Homepage News'
@@ -1455,10 +1506,10 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        body:
-          id: body
-          table: node__body
-          field: body
+        field_summary:
+          id: field_summary
+          table: node__field_summary
+          field: field_summary
           relationship: none
           group_type: group
           admin_label: ''
@@ -1482,14 +1533,14 @@ display:
             suffix: ''
             target: ''
             nl2br: false
-            max_length: 140
+            max_length: 0
             word_boundary: true
             ellipsis: true
             more_link: false
             more_link_text: ''
             more_link_path: ''
-            strip_tags: true
-            trim: true
+            strip_tags: false
+            trim: false
             preserve_tags: ''
             html: true
           element_type: ''
@@ -1505,9 +1556,8 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: value
-          type: text_summary_or_trimmed
-          settings:
-            trim_length: 600
+          type: basic_string
+          settings: {  }
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -1676,9 +1726,9 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags:
-        - 'config:field.storage.node.body'
         - 'config:field.storage.node.field_banner'
         - 'config:field.storage.node.field_link'
+        - 'config:field.storage.node.field_summary'
   jakub_news:
     id: jakub_news
     display_title: 'Jakub News'
@@ -3454,10 +3504,10 @@ display:
           multi_type: separator
           separator: ', '
           field_api_classes: false
-        body:
-          id: body
-          table: node__body
-          field: body
+        field_summary:
+          id: field_summary
+          table: node__field_summary
+          field: field_summary
           relationship: none
           group_type: group
           admin_label: ''
@@ -3481,14 +3531,14 @@ display:
             suffix: ''
             target: ''
             nl2br: false
-            max_length: 140
+            max_length: 0
             word_boundary: true
             ellipsis: true
             more_link: false
             more_link_text: ''
             more_link_path: ''
-            strip_tags: true
-            trim: true
+            strip_tags: false
+            trim: false
             preserve_tags: ''
             html: true
           element_type: ''
@@ -3504,9 +3554,8 @@ display:
           empty_zero: false
           hide_alter_empty: true
           click_sort_column: value
-          type: text_summary_or_trimmed
-          settings:
-            trim_length: 600
+          type: basic_string
+          settings: {  }
           group_column: value
           group_columns: {  }
           group_rows: true
@@ -3633,6 +3682,6 @@ display:
         - 'user.node_grants:view'
         - user.permissions
       tags:
-        - 'config:field.storage.node.body'
         - 'config:field.storage.node.field_banner'
         - 'config:field.storage.node.field_link'
+        - 'config:field.storage.node.field_summary'

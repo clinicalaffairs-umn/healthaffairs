@@ -94,6 +94,7 @@ module:
   lightning_umn_module_status: 0
   link: 0
   linkit: 0
+  maxlength: 0
   media: 0
   media_bulk_upload: 0
   media_bulk_upload_dropzonejs: 0

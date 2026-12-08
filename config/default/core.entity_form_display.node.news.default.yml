@@ -11,6 +11,7 @@ dependencies:
     - field.field.node.news.field_link
     - field.field.node.news.field_meta_tags
     - field.field.node.news.field_news_components_wide
+    - field.field.node.news.field_summary
     - node.type.news
   module:
     - link
@@ -117,6 +118,18 @@ content:
         convert: '0'
         duplicate: '0'
     third_party_settings: {  }
+  field_summary:
+    type: string_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings:
+      maxlength:
+        maxlength_js: 144
+        maxlength_js_label: 'Content limited to @limit characters, remaining: <strong>@remaining</strong>'
+        maxlength_js_enforce: true
   path:
     type: path
     weight: 11
